@@ -1,0 +1,16 @@
+{
+  "name": "alondra",
+  "version": "3.0.0",
+  "description": "Alondra: an online photo booth for one or two people, with 15 print-ready strip templates.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

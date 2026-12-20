@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c0a12">
+  <title>Alondra | A photo booth for two</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-video-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M9 9v6a3 3 0 0 0 5.2 2M15 9V6a3 3 0 0 0-5.8-1M5 11a7 7 0 0 0 11.6 5.3M19 11a7 7 0 0 1-.7 3M12 18v3m-4 0h8M3 3l18 18"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M20 7h-5l2-2m-2 2 2 2M4 17h5l-2 2m2-2-2-2M5 7h5a4 4 0 0 1 4 4m5 6h-5a4 4 0 0 1-4-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M5 16v4h14v-4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 16v4h14v-4"/></symbol>
+    <symbol id="i-retake" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0m-3 0a5.5 5.5 0 0 1 11 0"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header" id="siteHeader">
+  <a class="logo" href="#" data-go="home" aria-label="Alondra home">
+    <span class="brand-icon" aria-hidden="true"><svg class="ic"><use href="#i-cam"/></svg></span>
+    <span class="logo-word">alondra<span class="brand-period">.</span></span>
+  </a>
+  <nav aria-label="Main"><a href="#" data-go="home">Home</a><a href="#" data-go="join">Join a room</a><button class="btn primary" id="navCreate" type="button">Create room</button></nav>
+</header>
+
+<main id="home" class="view active">
+  <section class="landing">
+    <div class="landing-copy">
+      <span class="eyebrow"><span class="rec-dot" aria-hidden="true"></span> Alondra photo booth</span>
+      <h1>A photo booth for two, wherever you are.</h1>
+      <p class="landing-description">Shoot together over live video, or go solo. Every frame is cropped to your strip, ready to edit, download and print.</p>
+      <label class="field home-name">Your name<input id="nameH" maxlength="20" placeholder="How should we call you?" autocomplete="nickname"></label>
+      <div class="choice-label" id="whoLabel">Who is in the booth?</div>
+      <div class="choice-switch" id="homeMode" role="group" aria-labelledby="whoLabel">
+        <button class="choice-button" type="button" data-home-mode="solo" aria-pressed="false"><svg class="ic"><use href="#i-user"/></svg>Just me</button>
+        <button class="choice-button selected" type="button" data-home-mode="partner" aria-pressed="true"><svg class="ic"><use href="#i-users"/></svg>Me + partner</button>
+      </div>
+      <div class="home-actions">
+        <button class="btn primary create-action" id="createBtn" type="button"><svg class="ic"><use href="#i-plus"/></svg><span>Create room</span></button>
+        <span class="action-or">or</span>
+        <div class="join-inline"><input id="homeCode" maxlength="6" placeholder="ROOM CODE" aria-label="Room code" autocapitalize="characters"><button class="btn outline" id="homeJoin" type="button">Join</button></div>
+      </div>
+      <p class="error" id="errH" role="alert"></p>
+      <div class="permission-card">
+        <span class="permission-icon" aria-hidden="true"><svg class="ic"><use href="#i-video"/></svg></span>
+        <div class="permission-copy"><b>Turn on your camera and microphone</b><span>On phones, open Alondra from an HTTPS link. A local IP address over HTTP cannot use the camera.</span><small id="permissionStatus" role="status" aria-live="polite">Camera and microphone are off.</small></div>
+        <video id="permissionPreview" autoplay playsinline muted hidden></video>
+        <button class="btn outline" id="enableMedia" type="button">Turn on camera &amp; mic</button>
+      </div>
+      <ol class="how">
+        <li><span class="step-number">01</span><b>Start a booth</b><span>Go solo or invite your person.</span></li>
+        <li><span class="step-number">02</span><b>Take your photos</b><span>Pick a count, a timer and a camera look.</span></li>
+        <li><span class="step-number">03</span><b>Make it yours</b><span>Choose a strip, edit it and save.</span></li>
+      </ol>
+    </div>
+    <div class="landing-art" aria-label="Sample photo booth strips">
+      <span class="vf-corner tl"></span><span class="vf-corner tr"></span><span class="vf-corner bl"></span><span class="vf-corner br"></span>
+      <span class="art-rec"><span class="rec-dot" aria-hidden="true"></span> REC 00:03</span>
+      <canvas class="demo-strip demo-a" id="demoA" width="400" height="1200" aria-hidden="true"></canvas>
+      <canvas class="demo-strip demo-b" id="demoB" width="400" height="1200" aria-hidden="true"></canvas>
+      <span class="art-frames" id="artFrames">3 frames</span>
+    </div>
+  </section>
+</main>
+
+<main id="join" class="view">
+  <section class="join-page"><span class="eyebrow"><span class="rec-dot" aria-hidden="true"></span> Your invitation is waiting</span><h1>Join the booth.</h1><p>Enter the six-character room code your partner shared.</p>
+    <div class="join-card"><label class="field">Your name<input id="nameJ" maxlength="20" placeholder="How should we call you?"></label><label class="field">Room code<input id="codeJ" maxlength="6" placeholder="ABC123" class="code" autocomplete="one-time-code"></label>
+      <div class="permission-card join-permission-card"><span class="permission-icon" aria-hidden="true"><svg class="ic"><use href="#i-video"/></svg></span><div class="permission-copy"><b>Camera and microphone</b><span>Allow access so your partner can see and hear you.</span><small id="permissionStatusJ" role="status" aria-live="polite">Not turned on yet.</small></div><video id="permissionPreviewJ" autoplay playsinline muted hidden></video><button class="btn outline" id="enableMediaJ" type="button">Turn on camera &amp; mic</button></div>
+      <button class="btn primary" id="joinBtn" type="button">Join the booth</button><p class="error" id="errJ" role="alert"></p></div>
+  </section>
+</main>
+
+<main id="booth" class="view booth-view">
+  <div class="booth-top">
+    <button class="btn leave-btn" id="leave" type="button"><svg class="ic"><use href="#i-back"/></svg>Leave booth</button>
+    <div class="booth-step"><span class="booth-brand">alondra<span class="brand-period">.</span></span><span class="step-pill" id="stepLabel">Take your photos</span></div>
+    <div class="room-pill" id="roomPill"><span class="status-dot" id="sDot"></span><span id="sTxt">Connecting</span><span class="room-divider"></span><span>Room code</span><b id="rc"></b><button class="icon-button" id="copy" type="button" aria-label="Copy room code"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+  </div>
+
+  <section id="captureView" class="capture-view">
+    <div class="capture-toolbar" aria-label="Booth settings">
+      <div class="toolbar-group"><span class="control-label" id="lblWho">Who is in the strip</span><div class="segmented" id="whoChoices" role="group" aria-labelledby="lblWho"><button type="button" data-who="me" class="selected" aria-pressed="true">Just me</button><button type="button" data-who="together" aria-pressed="false">Me + partner</button></div></div>
+      <div class="toolbar-group"><span class="control-label" id="lblCount">Photos</span><div class="photo-count-options" id="photoCountOptions" role="group" aria-labelledby="lblCount">
+        <button class="count-option" type="button" data-count="1" aria-pressed="false">1</button><button class="count-option" type="button" data-count="2" aria-pressed="false">2</button><button class="count-option selected" type="button" data-count="3" aria-pressed="true">3</button><button class="count-option" type="button" data-count="4" aria-pressed="false">4</button><button class="count-option" type="button" data-count="6" aria-pressed="false">6</button></div></div>
+      <label class="toolbar-group compact-field"><span class="control-label">Countdown</span><select id="timer"><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></label>
+      <label class="toolbar-group compact-field look-field"><span class="control-label">Camera look</span><select id="cameraLook"></select></label>
+    </div>
+
+    <div class="camera-grid" id="cameraGrid">
+      <div class="camera-tile" id="t1"><video id="v1" autoplay playsinline muted></video>
+        <span class="vf-corner tl"></span><span class="vf-corner tr"></span><span class="vf-corner bl"></span><span class="vf-corner br"></span>
+        <span class="camera-label"><span class="rec-dot" aria-hidden="true"></span><span id="n1">You</span></span>
+        <button class="fullscreen-button" data-fs="t1" type="button" aria-label="Fullscreen camera"><svg class="ic"><use href="#i-full"/></svg></button>
+        <div class="crop-guide" id="g1"><span>Crop to strip frame</span></div>
+        <div class="camera-footnote" id="cameraInfo1">Your camera</div>
+        <div class="camera-overlay" id="o1" hidden></div></div>
+      <div class="camera-tile partner-tile" id="t2"><video id="v2" autoplay playsinline></video>
+        <span class="vf-corner tl"></span><span class="vf-corner tr"></span><span class="vf-corner bl"></span><span class="vf-corner br"></span>
+        <span class="camera-label"><span class="rec-dot" id="d2" aria-hidden="true"></span><span id="n2">Partner</span></span>
+        <button class="fullscreen-button" data-fs="t2" type="button" aria-label="Fullscreen partner camera"><svg class="ic"><use href="#i-full"/></svg></button>
+        <div class="crop-guide" id="g2"><span>Crop to strip frame</span></div>
+        <div class="camera-footnote" id="cameraInfo2">Partner camera</div>
+        <div class="camera-overlay waiting" id="o2"><span class="waiting-icon"><svg class="ic"><use href="#i-clock"/></svg></span><b>Waiting for your partner</b><span>Share room code <strong id="bigCode"></strong></span></div></div>
+      <div class="countdown" id="count" aria-live="assertive"></div><div class="flash" id="flash"></div>
+    </div>
+
+    <section class="shot-progress" aria-label="Shots taken"><span class="progress-title">Your strip</span><div class="progress-shots" id="shotProgress"></div><p id="progressText">0 of 3 shots taken. Each shot is cropped to the strip frame as you take it.</p></section>
+
+    <div class="camera-controls">
+      <div class="secondary-controls">
+        <button class="btn" id="bCam" type="button"><svg class="ic"><use href="#i-video"/></svg><span>Camera on</span></button>
+        <button class="btn" id="bMic" type="button"><svg class="ic"><use href="#i-mic"/></svg><span>Mute mic</span></button>
+        <button class="btn" id="bSw" type="button"><svg class="ic"><use href="#i-flip"/></svg><span>Switch camera</span></button>
+        <button class="btn" id="bUp" type="button"><svg class="ic"><use href="#i-upload"/></svg><span>Upload photos</span></button>
+        <input id="upInput" type="file" accept="image/*" multiple hidden>
+      </div>
+      <button class="btn primary take-photo" id="bSnap" type="button"><svg class="ic"><use href="#i-cam"/></svg><span>Take <span id="snapCountLabel">3 photos</span></span></button>
+    </div>
+  </section>
+
+  <section class="editor-workspace" id="editor" hidden>
+    <div class="editor-toolbar">
+      <div class="editor-title"><span class="eyebrow">Step 2 of 2</span><h2>Make it your own</h2></div>
+      <div class="toolbar-actions">
+        <button class="btn" id="retake" type="button"><svg class="ic"><use href="#i-retake"/></svg>Retake</button>
+        <button class="btn" id="dlJpg" type="button"><svg class="ic"><use href="#i-down"/></svg>Download JPG</button>
+        <button class="btn primary" id="dlPng" type="button"><svg class="ic"><use href="#i-down"/></svg>Download PNG</button>
+      </div>
+    </div>
+    <div class="editor-layout">
+      <div class="preview-column"><div class="preview-card">
+        <span class="vf-corner tl"></span><span class="vf-corner tr"></span><span class="vf-corner bl"></span><span class="vf-corner br"></span>
+        <div class="preview-topline"><span id="previewMeta">Live preview</span><span id="printIndicator">2 x 6 in</span></div>
+        <div class="preview-stage"><canvas id="result" aria-label="Editable photo strip preview"></canvas></div>
+        <p class="preview-hint">Drag a photo to reposition it in its frame. Tap a photo to swap in another shot. Double-click text to edit it.</p>
+      </div></div>
+      <aside class="editor-sidebar">
+        <div class="editor-tabs" role="tablist" aria-label="Photo editing tools">
+          <button class="editor-tab active" role="tab" id="tab-templatesTab" aria-selected="true" aria-controls="templatesTab" data-tab="templatesTab" type="button">Templates</button>
+          <button class="editor-tab" role="tab" id="tab-filmTab" aria-selected="false" aria-controls="filmTab" data-tab="filmTab" type="button">Film</button>
+          <button class="editor-tab" role="tab" id="tab-detailsTab" aria-selected="false" aria-controls="detailsTab" data-tab="detailsTab" type="button">Details</button>
+          <button class="editor-tab" role="tab" id="tab-stickersTab" aria-selected="false" aria-controls="stickersTab" data-tab="stickersTab" type="button">Decorate</button>
+        </div>
+        <section class="editor-panel active" id="templatesTab" role="tabpanel" aria-labelledby="tab-templatesTab">
+          <div class="panel-title"><h3>Choose your strip</h3><p>15 layouts, shown with your own photos.</p></div>
+          <div class="template-grid" id="templateGrid"></div>
+          <div class="editor-settings-block"><span class="control-label" id="lblEw">Who is in the strip</span><div class="segmented editor-who" id="editorWho" role="group" aria-labelledby="lblEw"><button type="button" data-who="me" class="selected" aria-pressed="true">Just me</button><button type="button" data-who="partner" aria-pressed="false">Partner</button><button type="button" data-who="together" aria-pressed="false">Together</button></div></div>
+          <label class="field">Print size<select id="printSize"><option value="2x6">2 x 6 in strip (1200 x 3600 px)</option><option value="4x6">4 x 6 in, 2 strips (2400 x 3600 px)</option></select></label>
+        </section>
+        <section class="editor-panel" id="filmTab" role="tabpanel" aria-labelledby="tab-filmTab" hidden>
+          <div class="panel-title"><h3>Film and adjustments</h3><p>Pick a camera look and fine-tune your frames.</p></div>
+          <div class="chips" id="editorChips"></div>
+          <div class="slider-grid">
+            <label>Brightness <output id="brightnessOut">100%</output><input id="brightness" data-adjust type="range" min="50" max="160" value="100"></label>
+            <label>Contrast <output id="contrastOut">100%</output><input id="contrast" data-adjust type="range" min="50" max="160" value="100"></label>
+            <label>Saturation <output id="saturationOut">100%</output><input id="saturation" data-adjust type="range" min="0" max="180" value="100"></label>
+            <label>Exposure <output id="exposureOut">0</output><input id="exposure" data-adjust type="range" min="-50" max="50" value="0"></label>
+            <label>Temperature <output id="temperatureOut">0</output><input id="temperature" data-adjust type="range" min="-50" max="50" value="0"></label>
+            <label>Tint <output id="tintOut">0</output><input id="tint" data-adjust type="range" min="-50" max="50" value="0"></label>
+            <label>Grain <output id="grainOut">0</output><input id="grain" data-adjust type="range" min="0" max="50" value="0"></label>
+            <label>Vignette <output id="vignetteOut">0</output><input id="vignette" data-adjust type="range" min="0" max="80" value="0"></label>
+            <label>Blur <output id="blurOut">0</output><input id="blur" data-adjust type="range" min="0" max="8" value="0"></label>
+            <label>Fade <output id="fadeOut">0</output><input id="fade" data-adjust type="range" min="0" max="60" value="0"></label>
+          </div>
+          <button class="btn" id="resetFilm" type="button">Reset adjustments</button>
+        </section>
+        <section class="editor-panel" id="detailsTab" role="tabpanel" aria-labelledby="tab-detailsTab" hidden>
+          <div class="panel-title"><h3 id="detailsTitle">Personalize your text</h3><p>Every line printed on this strip is editable. You can also double-click text on the preview.</p></div>
+          <div id="fieldList" class="field-list"></div>
+          <label class="field">Font<select id="fontStyle"><option value="default">Template font</option><option value="serif">Classic serif</option><option value="hand">Handwritten</option><option value="mono">Typewriter</option></select></label>
+          <button class="btn" id="resetText" type="button">Reset this strip's text</button>
+        </section>
+        <section class="editor-panel" id="stickersTab" role="tabpanel" aria-labelledby="tab-stickersTab" hidden>
+          <div class="panel-title"><h3>Decorate your strip</h3><p>Add a sticker, then drag it on the preview.</p></div>
+          <div class="sticker-kinds" id="stickerKinds" role="group" aria-label="Sticker shape"></div>
+          <div class="field-row"><label class="field">Color<input id="stickerColor" type="color" value="#ff4f9a"></label><button class="btn primary" id="addSticker" type="button"><svg class="ic"><use href="#i-plus"/></svg>Add sticker</button></div>
+          <label class="field">Size <output id="stickerSizeOut">36</output><input id="stickerSize" type="range" min="12" max="120" value="36"></label>
+          <label class="field">Rotation <output id="stickerRotOut">0</output><input id="stickerRotate" type="range" min="-180" max="180" value="0"></label>
+          <label class="field">Your own PNG or WebP sticker<input id="stickerUpload" type="file" accept="image/png,image/webp"></label>
+          <button class="btn" id="deleteSticker" type="button"><svg class="ic"><use href="#i-trash"/></svg>Remove selected sticker</button>
+        </section>
+      </aside>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="strips.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
